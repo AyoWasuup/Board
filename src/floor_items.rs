@@ -56,6 +56,8 @@ pub fn remove_flooritems(mut query: Query<Entity, With<FloorItem>>, mut commands
     }
 }
 
+// macro slop
+
 #[macro_export]
 macro_rules! make_flooritem_base {
     ($commands:ident) => {
@@ -79,6 +81,8 @@ macro_rules! make_flooritem_base {
         ))
     };
 }
+
+// more macro slop
 
 #[macro_export]
 macro_rules! make_roadblock_base {
@@ -104,6 +108,8 @@ macro_rules! make_roadblock_base {
     };
 }
 
+// even more macro slop
+
 #[macro_export]
 macro_rules! make_ramp {
     ($commands:ident) => {
@@ -127,6 +133,8 @@ macro_rules! make_ramp {
         ))
     };
 }
+
+// a ridiculous amount of macro slop
 
 #[macro_export]
 macro_rules! make_glider {
@@ -152,6 +160,8 @@ macro_rules! make_glider {
     };
 }
 
+// copy paste macro slop
+
 #[macro_export]
 macro_rules! make_extra_life {
     ($commands:ident) => {
@@ -175,6 +185,10 @@ macro_rules! make_extra_life {
         ))
     };
 }
+
+// I remember having to copy and paste all of the macros to make
+// more and I GENUINELY thought it was a good idea.
+// past me had a LOT less rust experience if you can't already tell
 
 #[macro_export]
 macro_rules! make_energy {
