@@ -6,6 +6,9 @@ const SPEED: f32 = 25.0;
 pub const PLAYER_SCALE: Vec3 = Vec3::new(25.0, 50.0, 0.0);
 pub const PLAYER_DEFAULT_POS: Vec3 = Vec3::new(0.0, 200.0, 0.0);
 
+// my first macro, I then started abusing this a lot
+// where I really shouldn't have. Rust learning curve
+// always has to include taking atvantage of this
 #[macro_export]
 macro_rules! player_jump_time {
     () => {
@@ -31,6 +34,8 @@ pub struct Player {
     pub energy: bool,
 }
 
+// In bevy doing a standard impl is unessasary but I still have the habait of using them.
+// Nesting functions is always what I did and what I'll do I guess
 impl Player {
     pub fn new() -> Player {
         Player {
@@ -92,6 +97,8 @@ pub fn animate_player(
     mut qplayer: Query<&mut Player>,
     time: Res<Time>,
 ) {
+    // Old ver of bevy. If you update bevy this use of .single_mut() would
+    // make the compiler shout at you
     let mut player = qplayer.single_mut();
 
     for (player_anim, mut player_sprite, mut midair_timer) in &mut query {
@@ -177,6 +184,8 @@ pub fn update_glider_text(
     };
 }
 
+// See what I meant? Now bsn! exists but I wasn't aware of that.
+// Maybe it wasn't even a feature back then
 #[macro_export]
 macro_rules! summon_player {
     ($commands:ident, $asset_server:ident, $texture_atlases:ident) => {
@@ -213,7 +222,7 @@ macro_rules! summon_player {
     };
 }
 
-// it does the job
+// it does the job 👈 (future self) damn right
 pub fn hide_player(
     mut vis_query: Query<&mut Visibility, With<Player>>,
 ){ 
