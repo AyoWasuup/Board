@@ -34,6 +34,7 @@ pub fn setup_gameover(mut commands: Commands, window: Query<&Window>){
 
     let text = "GAME\nOVER";
 
+    // never been more thanful for bsn! being added what am I reading
     commands.spawn((NodeBundle {
         style: Style {
             width: Val::Percent(100.0),
@@ -97,7 +98,7 @@ pub fn setup_gameover(mut commands: Commands, window: Query<&Window>){
     });
 }
 
-// TODO:
+// TODO: (never did!)
 //pub fn setup_main_menu(mut commands: Commands, mut all_en: Query<Entity>) {
 //    for entity in &mut all_en {
 //        commands.entity(entity).despawn();
