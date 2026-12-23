@@ -13,6 +13,10 @@ bevy-inspector-egui = "0.22.1"
 bevy_kira_audio = { version = "0.18.0", features = ["mp3", "wav"] }
 rand = "0.8.5"
 
+# this code right here is why UNO.toml exists.
+# Makes it easier to debug and develop but an absolute
+# pain to compile for the first time.
+
 [profile.dev]
 opt-level = 1
 
