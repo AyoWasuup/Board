@@ -5,6 +5,11 @@ edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+# follow the README so this works.
+# Without it this would take about 15 minutes to compile first time
+# if you're running this on anything as poor as my old laptop
+# this was made on
+
 [dependencies]
 bevy = { version = "0.12.1"}
 bevy_kira_audio = { version = "0.18.0", features = ["mp3", "wav"] }
