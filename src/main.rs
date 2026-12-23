@@ -9,6 +9,9 @@ use bevy_kira_audio::{Audio, AudioPlugin, AudioControl};
 use bevy_kira_audio::prelude::*;
 use bevy_inspector_egui::quick::WorldInspectorPlugin;
 
+// There's a much better way I could've done adding files, but I wasn't aware of it at the time.
+// I was new to rust.
+
 mod global;
 use global::global::{GameComponent, Ground};
 
@@ -54,6 +57,7 @@ fn main() {
         )
         .add_systems(OnExit(GameState::InGame), show_or_hide_game!(Hidden))
         .add_systems(
+            // yikes
             FixedUpdate,
             (
                 spawner_spawn,
@@ -79,7 +83,7 @@ fn setup_game(
     mut texture_atlases: ResMut<Assets<TextureAtlas>>,
 ) {
     summon_player!(commands, asset_server, texture_atlases);
-
+    
     commands.spawn((
         SpriteBundle {
             transform: Transform {
@@ -108,6 +112,7 @@ fn setup_game(
         Ground::new(DEFAULT_SCROLL_SPEED),
     ));
 
+    // Same old dani humour. My dream of making games all started there.
     let text = "i am the textman\nmy text is delicous";
 
     commands.spawn((
@@ -160,7 +165,10 @@ fn scroll_items(
     }
 }
 
+// nowadays I always just use physics libraries, I'm impressed I managed to do this without one
 fn collide(
+    // Deeply dug into what I now call "bad bevy slop".
+    // mut param mut param mut param mut param
     mut commands: Commands,
     mut asset_server: Res<AssetServer>,
     mut player_query: Query<(&mut Player, &Transform)>,
@@ -187,6 +195,9 @@ fn collide(
             if maybe_flooritem.is_some() {
                 let flooritem = maybe_flooritem.unwrap();
 
+                // My own state machiene. I thought the best way to tell what's what
+                // was matching strings, bad habbit that comes all the way from
+                // my C/C++ days
                 match flooritem.get_type() {
                     "ramp" => {
                         player.midair = true;
