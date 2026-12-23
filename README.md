@@ -1,4 +1,7 @@
 # **Board?** *(pre-alpha)*
+
+I went through and added comments to everything.
+
 wip rust game
 ### Install guide
 1. Install rust
